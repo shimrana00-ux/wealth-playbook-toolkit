@@ -1,8 +1,8 @@
 # Wealth Playbook Toolkit
 
-Small, local-first Python utilities for planning and producing finance-focused short-form content.
+A practical toolkit by Shimran Alam for planning and producing finance-focused short-form content.
 
-**No API keys. No network calls. No model calls.** The included scripts use Python's standard library. The optional audio-duration workflow uses `ffprobe` from FFmpeg.
+The included scripts use Python's standard library. The optional audio-duration workflow uses `ffprobe` from FFmpeg.
 
 ## What's included
 
@@ -52,7 +52,7 @@ No package installation is required.
 
 ## Project status
 
-These are small creator-workflow utilities, not investment research, financial advice, automated trading, or a guarantee of content performance. Topic matching is heuristic and caption timing needs human review.
+These are creator-workflow utilities, not investment research, financial advice, automated trading, or a guarantee of content performance. Topic matching is heuristic and caption timing needs human review.
 
 ## License
 
