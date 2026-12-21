@@ -9,3 +9,5 @@ Small Python tools behind The Wealth Playbook YouTube channel (@greatnesshimmy1)
 Python 3, no frameworks and no paid APIs.
 
 MIT License.
+
+**Play:** https://shimrana00-ux.github.io/wealth-playbook-toolkit/
