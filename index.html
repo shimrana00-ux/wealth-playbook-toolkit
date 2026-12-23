@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Wealth Playbook Toolkit — Shimran Alam</title><meta name="description" content="Dividend and portfolio planning, with the math shown.">
+<title>Wealth Playbook Toolkit | Eleanor Ridge</title><meta name="description" content="Transparent dividend income planning with visible assumptions, calculations, and risk disclosures."><meta name="theme-color" content="#14213d"><meta property="og:title" content="Wealth Playbook Toolkit | Eleanor Ridge"><meta property="og:description" content="Dividend and portfolio planning, with the math shown."><meta property="og:type" content="website">
 <style>*{box-sizing:border-box}body{margin:0;font-family:system-ui,-apple-system,Segoe UI,sans-serif;line-height:1.55}header,main,footer{max-width:1080px;margin:auto;padding:28px 20px}.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:16px}.card{padding:18px;border-radius:14px;animation:rise .5s both}@keyframes rise{from{opacity:0;transform:translateY(8px)}}.btn{display:inline-block;padding:7px 14px;border-radius:999px;text-decoration:none;font-weight:650}.note{font-size:.88em;opacity:.75}h1{font-size:clamp(2rem,5vw,3.2rem);margin:.1em 0}.tag{font-size:1.15rem}body{background:#fdfaf2;color:#2c2413}.kicker{letter-spacing:.18em;text-transform:uppercase;color:#a16207;font-weight:700}.card,.panel{background:#fff;border:1px solid #eadfc2;box-shadow:0 1px 8px #0001}.panel{padding:20px;border-radius:14px;margin-bottom:16px}label{display:block;margin:10px 0}input{padding:7px 10px;border:1px solid #d6c896;border-radius:8px;margin-left:8px;width:150px}.out{background:#fdf6dd;border-radius:10px;padding:6px 16px;margin-top:14px}.btn{background:#ca8a04;color:#fff}.btn.alt{background:#f3ead0;color:#713f12}a{color:#92600a}</style><style id="premium-polish-v2">
 /* premium-polish v2 */
 html{scroll-behavior:smooth}
@@ -23,7 +23,7 @@ body>*{animation:ppFloatIn .55s ease both}
 @media (max-width:640px){img,canvas,video{max-width:100%;height:auto}}
 </style>
 </head><body>
-<header><p class="kicker">Shimran Alam</p><h1>Wealth Playbook Toolkit</h1><p class="tag">Dividend and portfolio planning, with the math shown.</p><p class="intro">My long-term plan is boring on purpose: own quality dividend payers, reinvest, and let monthly income compound. This page is the planning corner of that playbook — run the calculator, then browse the related tools.</p>
+<header><p class="kicker">ELEANOR RIDGE · FINANCIAL TOOLS</p><h1>Wealth Playbook Toolkit</h1><p class="tag">Dividend and portfolio planning, with the math shown.</p><p class="intro">My long-term plan is boring on purpose: own quality dividend payers, reinvest, and let monthly income compound. This page is the planning corner of that playbook — run the calculator, then browse the related tools.</p>
 <p class="links"><a href="https://github.com/shimrana00-ux/wealth-playbook-toolkit">Repository</a> · <a href="https://shimrana00-ux.github.io/">All projects</a></p></header>
 <main><section class="panel"><h2>Dividend income calculator</h2>
 <p>What does a position actually pay? Enter a share count, price, and yield — or a monthly income target — and see the math both ways.</p>
@@ -32,14 +32,63 @@ body>*{animation:ppFloatIn .55s ease both}
 <label>Dividend yield (%) <input id="yield" type="number" value="5" min="0" step="0.1"></label>
 <label>Target monthly income ($) <input id="target" type="number" value="1000" min="0"></label>
 <div class="out" id="out"></div>
-<p class="note">Planning math only, not financial advice. Yields change and dividends are never guaranteed.</p></section>
+<p class="note">Illustrative planning math only. Assumes a constant indicated yield and ignores taxes, fees, price changes, and dividend cuts. Dividends are not guaranteed; this is not a forecast or personalized investment advice.</p></section>
 <script>
-function fmt(n){return n.toLocaleString('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});}
-function calc(){var s=+document.getElementById('shares').value||0,p=+document.getElementById('price').value||0,y=(+document.getElementById('yield').value||0)/100,t=+document.getElementById('target').value||0;
-var invested=s*p,annual=invested*y,monthly=annual/12;
-var needAnnual=t*12,needCapital=y>0?needAnnual/y:0,needShares=p>0?needCapital/p:0;
-document.getElementById('out').innerHTML='<p>Position value: <strong>'+fmt(invested)+'</strong></p><p>Estimated dividends: <strong>'+fmt(annual)+' / year</strong> ('+fmt(monthly)+' / month)</p><p>To reach '+fmt(t)+'/month at this yield you would need about <strong>'+fmt(needCapital)+'</strong> invested, roughly <strong>'+Math.ceil(needShares).toLocaleString()+' shares</strong> at the price above.</p>';}
-['shares','price','yield','target'].forEach(function(id){document.getElementById(id).addEventListener('input',calc);});calc();
+(function(){
+  'use strict';
+  var ids=['shares','price','yield','target'];
+  var fields=ids.map(function(id){return document.getElementById(id);});
+  var output=document.getElementById('out');
+  var money=new Intl.NumberFormat('en-US',{style:'currency',currency:'USD',maximumFractionDigits:0});
+  var integer=new Intl.NumberFormat('en-US',{maximumFractionDigits:0});
+  function read(field,max){
+    var value=Number(field.value);
+    if(!Number.isFinite(value)||value<0)return 0;
+    return Math.min(value,max);
+  }
+  function line(label,value){
+    var p=document.createElement('p');
+    var strong=document.createElement('strong');
+    strong.textContent=value;
+    p.append(document.createTextNode(label),strong);
+    return p;
+  }
+  function calc(){
+    var shares=read(fields[0],1000000000);
+    var price=read(fields[1],1000000000);
+    var yieldPct=read(fields[2],100)/100;
+    var target=read(fields[3],1000000000);
+    var invested=shares*price;
+    var annual=invested*yieldPct;
+    var monthly=annual/12;
+    var capital=yieldPct>0?(target*12)/yieldPct:null;
+    var requiredShares=capital!==null&&price>0?Math.ceil(capital/price):null;
+    output.replaceChildren(
+      line('Position value: ',money.format(invested)),
+      line('Illustrative annual dividends: ',money.format(annual)),
+      line('Illustrative monthly average: ',money.format(monthly))
+    );
+    if(capital===null){
+      var note=document.createElement('p');
+      note.textContent='Enter a yield above 0% to estimate the capital required for your monthly target.';
+      output.append(note);
+    } else if(!Number.isFinite(capital)||capital>Number.MAX_SAFE_INTEGER){
+      var note=document.createElement('p');
+      note.textContent='The target is too large to calculate safely. Reduce the target or increase the yield.';
+      output.append(note);
+    } else {
+      output.append(line('Capital required at this assumed yield: ',money.format(capital)));
+      if(requiredShares!==null)output.append(line('Approximate shares at the entered price: ',integer.format(requiredShares)));
+      else {
+        var note=document.createElement('p');
+        note.textContent='Enter a share price above $0 to estimate the share count.';
+        output.append(note);
+      }
+    }
+  }
+  fields.forEach(function(field){field.addEventListener('input',calc);});
+  calc();
+})();
 </script><section class="grid"><article class="card"><h3>This toolkit (source)</h3><p>The code and notes behind this page, in the repository.</p><p class="links"><a class="btn alt" href="https://github.com/shimrana00-ux/wealth-playbook-toolkit">View repo</a></p><p class="note">Browser preview is not published yet — the code is in the repository.</p></article><article class="card"><h3>InfernoXBT Dashboard</h3><p>The market-watching side of the shelf — live in the browser.</p><p class="links"><a class="btn" href="https://shimrana00-ux.github.io/infernoxbt/">Open live dashboard</a> <a href="https://github.com/shimrana00-ux/infernoxbt">Source</a></p></article><article class="card"><h3>Option Sandbox</h3><p>Explore option payoffs on paper before any real position.</p><p class="links"><a class="btn alt" href="https://github.com/shimrana00-ux/option-sandbox">View repo</a></p><p class="note">Browser preview is not published yet — the code is in the repository.</p></article><article class="card"><h3>Subscription Auditor</h3><p>Cutting a forgotten subscription is the easiest raise there is.</p><p class="links"><a class="btn alt" href="https://github.com/shimrana00-ux/subscription-auditor">View repo</a></p><p class="note">Browser preview is not published yet — the code is in the repository.</p></article></section></main>
 <footer><p>Built by Shimran Alam. <a href="https://github.com/shimrana00-ux">github.com/shimrana00-ux</a></p></footer>
 <script>document.querySelectorAll('.card').forEach(function(c,i){c.style.animationDelay=(i*45)+'ms';});</script>
