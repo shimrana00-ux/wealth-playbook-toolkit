@@ -1,13 +1,32 @@
-# The Wealth Playbook Toolkit
+# Wealth Playbook Toolkit
 
-Small Python tools behind The Wealth Playbook YouTube channel (@greatnesshimmy1), by Shimran Alam.
+An independent financial-education product in the Eleanor Ridge portfolio.
 
-- **dedupe.py** checks a new video topic against everything already posted, so the channel never repeats itself.
-- **captions.py** turns a script and voiceover into word-timed karaoke captions (.ass) for 1080x1920 Shorts.
-- **topics_used.txt** is the running list of covered topics the dedupe checker reads.
+The browser calculator illustrates dividend income math with visible assumptions. The Python utilities support repeatable video-production workflows for The Wealth Playbook channel.
 
-Python 3, no frameworks and no paid APIs.
+## Browser tool
+
+Open the [live dividend income calculator](https://shimrana00-ux.github.io/wealth-playbook-toolkit/). It estimates position value, illustrative annual/monthly dividends, and capital/share counts for a user-entered income target.
+
+**Model limits:** constant indicated yield is assumed. Taxes, fees, price changes, reinvestment timing, inflation, and dividend cuts are not modeled. Outputs are illustrative, not forecasts or guarantees.
+
+## Python utilities
+
+- **dedupe.py** checks a proposed video topic against the existing topic history.
+- **captions.py** creates word-timed ASS captions for vertical video workflows.
+- **topics_used.txt** stores the channel's covered-topic list.
+
+Python 3; no paid APIs required.
+
+## Quality and privacy
+
+- Calculator output is rendered with DOM text nodes rather than injecting user-derived HTML.
+- Numeric inputs are bounded and non-finite or negative values are handled safely.
+- The calculator runs in the browser and does not require account creation.
+- No financial result should be represented as guaranteed income or verified investment performance.
+
+## Development
+
+Run the browser tool from the repository's GitHub Pages deployment. Python utilities can be run with Python 3 from the repository root.
 
 MIT License.
-
-**Play:** https://shimrana00-ux.github.io/wealth-playbook-toolkit/
