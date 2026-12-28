@@ -1,5 +1,7 @@
 # Wealth Playbook Toolkit
 
+[![Live](https://img.shields.io/badge/Live-shimrana00--ux.github.io-2ea44f)](https://shimrana00-ux.github.io/wealth-playbook-toolkit/) [![Eleanor Ridge](https://img.shields.io/badge/Eleanor_Ridge-200_tools-0b3d2e)](https://shimrana00-ux.github.io/fin/) [![Built by Shimran Alam](https://img.shields.io/badge/Built_by-Shimran_Alam-blue)](https://github.com/shimrana00-ux)
+
 An independent financial-education product in the Eleanor Ridge portfolio.
 
 The browser calculator illustrates dividend income math with visible assumptions. The Python utilities support repeatable video-production workflows for The Wealth Playbook channel.
